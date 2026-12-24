@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuca Legal Júnior — Cartas Interativas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- ===== HEADER ===== -->
+    <header id="site-header">
+      <div class="header-inner">
+        <div class="logo-area">
+          <span class="logo-cuca">CUCA</span>
+          <span class="logo-legal">LEGAL</span>
+          <span class="logo-junior">JÚNIOR</span>
+        </div>
+        <p class="header-subtitle">Cartas Interativas — Escolha a dificuldade!</p>
+      </div>
+    </header>
+
+    <!-- ===== MAIN — CARD PILES ===== -->
+    <main id="game-area">
+
+      <!-- NOVATO -->
+      <div class="pile-wrapper" id="pile-novato">
+        <div class="pile" data-level="novato" tabindex="0" role="button" aria-label="Monte Novato — Fácil">
+          <div class="pile-card pile-card--3"></div>
+          <div class="pile-card pile-card--2"></div>
+          <div class="pile-card pile-card--1">
+            <div class="pile-front">
+              <span class="pile-logo">CUCA<br>LEGAL</span>
+              <span class="pile-question-mark">?</span>
+            </div>
+          </div>
+        </div>
+        <div class="pile-label">
+          <span class="pile-level-name">Novato</span>
+          <span class="pile-level-desc">Fácil</span>
+        </div>
+      </div>
+
+      <!-- SABICHÃO -->
+      <div class="pile-wrapper" id="pile-sabichao">
+        <div class="pile" data-level="sabichao" tabindex="0" role="button" aria-label="Monte Sabichão — Médio">
+          <div class="pile-card pile-card--3"></div>
+          <div class="pile-card pile-card--2"></div>
+          <div class="pile-card pile-card--1">
+            <div class="pile-front">
+              <span class="pile-logo">CUCA<br>LEGAL</span>
+              <span class="pile-question-mark">?</span>
+            </div>
+          </div>
+        </div>
+        <div class="pile-label">
+          <span class="pile-level-name">Sabichão</span>
+          <span class="pile-level-desc">Médio</span>
+        </div>
+      </div>
+
+      <!-- FERA -->
+      <div class="pile-wrapper" id="pile-fera">
+        <div class="pile" data-level="fera" tabindex="0" role="button" aria-label="Monte Fera — Difícil">
+          <div class="pile-card pile-card--3"></div>
+          <div class="pile-card pile-card--2"></div>
+          <div class="pile-card pile-card--1">
+            <div class="pile-front">
+              <span class="pile-logo">CUCA<br>LEGAL</span>
+              <span class="pile-question-mark">?</span>
+            </div>
+          </div>
+        </div>
+        <div class="pile-label">
+          <span class="pile-level-name">Fera</span>
+          <span class="pile-level-desc">Difícil</span>
+        </div>
+      </div>
+
+      <!-- ALEATÓRIO -->
+      <div class="pile-wrapper" id="pile-aleatorio">
+        <div class="pile" data-level="aleatorio" tabindex="0" role="button" aria-label="Monte Aleatório — Todos os níveis">
+          <div class="pile-card pile-card--3"></div>
+          <div class="pile-card pile-card--2"></div>
+          <div class="pile-card pile-card--1">
+            <div class="pile-front">
+              <span class="pile-logo">CUCA<br>LEGAL</span>
+              <span class="pile-question-mark">★</span>
+            </div>
+          </div>
+        </div>
+        <div class="pile-label">
+          <span class="pile-level-name">Aleatório</span>
+          <span class="pile-level-desc">Surpresa!</span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ===== CARD OVERLAY ===== -->
+    <div id="card-overlay" class="hidden" aria-modal="true" role="dialog">
+
+      <!-- Barra superior: X e Próxima Carta ficam ACIMA da carta -->
+      <div id="card-top-bar">
+        <button class="btn btn--next" id="btn-next">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          Próxima
+        </button>
+        <button class="btn btn--close" id="btn-close" aria-label="Fechar carta">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          Fechar
+        </button>
+      </div>
+
+      <div id="card-scene">
+        <div id="card-3d" class="card-face-front-visible">
+
+          <!-- FRONT: PERGUNTAS -->
+          <div class="card-face card-face--front" id="card-front">
+            <div class="card-header" id="card-header">
+              <div class="card-header-logo">CUCA LEGAL JÚNIOR</div>
+              <div class="card-header-level" id="card-level-label">NOVATO</div>
+              <div class="card-header-tag">PERGUNTAS</div>
+            </div>
+
+            <div class="card-body" id="card-body-questions">
+              <!-- filled by JS -->
+            </div>
+
+            <!-- Canto inferior direito: virar para respostas -->
+            <button class="card-corner-btn card-corner-btn--right" id="btn-reveal"
+                    aria-label="Ver respostas">
+              <span class="corner-label">Respostas</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+          </div>
+
+          <!-- BACK: RESPOSTAS -->
+          <div class="card-face card-face--back" id="card-back">
+            <div class="card-header card-header--answers" id="card-header-back">
+              <div class="card-header-logo">CUCA LEGAL JÚNIOR</div>
+              <div class="card-header-level" id="card-level-label-back">NOVATO</div>
+              <div class="card-header-tag">RESPOSTAS</div>
+            </div>
+
+            <div class="card-body" id="card-body-answers">
+              <!-- filled by JS -->
+            </div>
+
+            <!-- Canto inferior esquerdo: voltar para perguntas -->
+            <button class="card-corner-btn card-corner-btn--left" id="btn-questions"
+                    aria-label="Ver perguntas">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+              <span class="corner-label">Perguntas</span>
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===== COUNTER ===== -->
+    <div id="stats-bar">
+      <span id="stat-novato" class="stat novato">
+        <span class="stat-count" id="count-novato">0</span>
+        <span class="stat-label">Novato</span>
+      </span>
+      <span id="stat-sabichao" class="stat sabichao">
+        <span class="stat-count" id="count-sabichao">0</span>
+        <span class="stat-label">Sabichão</span>
+      </span>
+      <span id="stat-fera" class="stat fera">
+        <span class="stat-count" id="count-fera">0</span>
+        <span class="stat-label">Fera</span>
+      </span>
+      <span id="stat-aleatorio" class="stat aleatorio">
+        <span class="stat-count" id="count-aleatorio">0</span>
+        <span class="stat-label">Aleatório</span>
+      </span>
+    </div>
+
+  </div><!-- #app -->
+
+  <!-- DATA: load before app.js -->
+  <script src="data/novato.js"></script>
+  <script src="data/sabichao.js"></script>
+  <script src="data/fera.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
