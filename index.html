@@ -1,11 +1,14 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cuca Legal Júnior — Cartas Interativas</title>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 </head>
+
 <body>
 
   <div id="app">
@@ -81,7 +84,8 @@
 
       <!-- ALEATÓRIO -->
       <div class="pile-wrapper" id="pile-aleatorio">
-        <div class="pile" data-level="aleatorio" tabindex="0" role="button" aria-label="Monte Aleatório — Todos os níveis">
+        <div class="pile" data-level="aleatorio" tabindex="0" role="button"
+          aria-label="Monte Aleatório — Todos os níveis">
           <div class="pile-card pile-card--3"></div>
           <div class="pile-card pile-card--2"></div>
           <div class="pile-card pile-card--1">
@@ -105,11 +109,15 @@
       <!-- Barra superior: X e Próxima Carta ficam ACIMA da carta -->
       <div id="card-top-bar">
         <button class="btn btn--next" id="btn-next">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
           Próxima
         </button>
         <button class="btn btn--close" id="btn-close" aria-label="Fechar carta">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
           Fechar
         </button>
       </div>
@@ -130,10 +138,11 @@
             </div>
 
             <!-- Canto inferior direito: virar para respostas -->
-            <button class="card-corner-btn card-corner-btn--right" id="btn-reveal"
-                    aria-label="Ver respostas">
+            <button class="card-corner-btn card-corner-btn--right" id="btn-reveal" aria-label="Ver respostas">
               <span class="corner-label">Respostas</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M5 12h14M12 5l7 7-7 7" />
+              </svg>
             </button>
           </div>
 
@@ -150,9 +159,10 @@
             </div>
 
             <!-- Canto inferior esquerdo: voltar para perguntas -->
-            <button class="card-corner-btn card-corner-btn--left" id="btn-questions"
-                    aria-label="Ver perguntas">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+            <button class="card-corner-btn card-corner-btn--left" id="btn-questions" aria-label="Ver perguntas">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M19 12H5M12 19l-7-7 7-7" />
+              </svg>
               <span class="corner-label">Perguntas</span>
             </button>
           </div>
@@ -191,4 +201,5 @@
   <script src="js/app.js"></script>
 
 </body>
+
 </html>
